@@ -17,7 +17,7 @@ fn withdraw(account: Account, amount: Int) -> Account
 ```
 
 - **Mathematical proofs.** `agua prove` shows that a function keeps its promises for every input. Where a proof is out of reach, `agua test` hunts for an input that breaks them, and nobody has to write the test.
-- **Hot reloading like Clojure's** *(on Linux today)*. Change the code while the program runs and it carries on with its state, even when a type changes. An edit with a mistake is never loaded.
+- **Hot reloading like Clojure's** *(Linux today, macOS and Windows coming)*. Change the code while the program runs and it carries on with its state, even when a type changes. An edit with a mistake is never loaded.
 - **Builds you don't wait for.** Agua writes machine code itself, compiles in parallel and recompiles only what changed. It builds its own compiler in about 50 ms on a 16-core Linux machine.
 - **Tiny programs.** Printing a line takes 4.5 KB, less than the same program written with Zig's standard library.
 - **Concurrency like Erlang's** *(designed, coming)*. Isolated processes that own their state and exchange messages, with no locks and no shared memory.
