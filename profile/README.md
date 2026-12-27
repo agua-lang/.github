@@ -29,6 +29,6 @@ fn withdraw(account: Account, amount: Int) -> Account
 mise use -g github:agua-lang/agua
 ```
 
-There are binaries for Linux on x86-64 and ARM64, and for macOS on Apple silicon. Windows is next. For now, `agua test` and `--optimize` need clang, and so does every build on macOS. We are removing that.
+There are binaries for Linux on x86-64 and ARM64, and for macOS on Apple silicon. On Linux you need nothing else, unless you use `--optimize`, which runs clang. On macOS, Agua still needs clang, which we are removing. Windows is next.
 
 Agua is an experiment, so expect everything to change. Start with the [language guide](https://github.com/agua-lang/agua/blob/main/docs/language.md), the [design notes](https://github.com/agua-lang/agua/blob/main/docs/design.md) or the [roadmap](https://github.com/agua-lang/agua/blob/main/docs/roadmap.md).
