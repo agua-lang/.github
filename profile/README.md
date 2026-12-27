@@ -1,9 +1,11 @@
 <picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/agua-lang/.github/main/profile/logo-dark.png">
   <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/agua-lang/.github/main/profile/logo.png">
-  <img src="https://raw.githubusercontent.com/agua-lang/.github/main/profile/logo.webp" alt="Agua: a square glass with a wave of blue water" width="480">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/agua-lang/.github/main/profile/logo-dark.webp">
+  <img src="https://raw.githubusercontent.com/agua-lang/.github/main/profile/logo.webp" alt="Agua: a square glass with a wave of blue water" width="440">
 </picture>
 
-**A programming language for coding agents, and for the people who read what they write.**
+**A programming language for coding agents.**
 
 Agua is pure and compiled, and its compiler is written in Agua. A function's signature says what it needs, how it can fail and what it promises, so nobody has to read the body to trust the call.
 
@@ -14,10 +16,12 @@ fn withdraw(account: Account, amount: Int) -> Account
   ensures result.balance == account.balance - amount
 ```
 
-- **Promises are checked.** `agua prove` shows that a promise holds for every input, where it can. `agua test` searches for inputs that break it, without anyone writing a test.
-- **Effects are visible.** Code reaches files, the console or the clock only if its signature says so.
-- **Edits load while the program runs.** `agua dev` keeps the program's state, even when a type changes. This works on Linux today.
-- **Builds are quick and programs are small.** The compiler builds itself in about 50 ms on a 16-core Linux machine, and a program that prints a line takes 4.5 KB.
+- **Mathematical proofs.** `agua prove` shows that a function keeps its promises for every input. Where a proof is out of reach, `agua test` hunts for an input that breaks them, and nobody has to write the test.
+- **Hot reloading like Clojure's** *(on Linux today)*. Change the code while the program runs and it carries on with its state, even when a type changes. An edit with a mistake is never loaded.
+- **Builds you don't wait for.** Agua writes machine code itself, compiles in parallel and recompiles only what changed. It builds its own compiler in about 50 ms on a 16-core Linux machine.
+- **Tiny programs.** Printing a line takes 4.5 KB, less than the same program written with Zig's standard library.
+- **Concurrency like Erlang's** *(designed, coming)*. Isolated processes that own their state and exchange messages, with no locks and no shared memory.
+- **One program, every platform** *(Linux and macOS today)*. Windows, WebAssembly, the web and phones are coming.
 
 ## Try it
 
@@ -25,6 +29,6 @@ fn withdraw(account: Account, amount: Int) -> Account
 mise use -g github:agua-lang/agua
 ```
 
-There are binaries for Linux on x86-64 and ARM64, and for macOS on Apple silicon. Some commands also need clang.
+There are binaries for Linux on x86-64 and ARM64, and for macOS on Apple silicon. Windows is next. For now, `agua test` and `--optimize` need clang, and so does every build on macOS. We are removing that.
 
 Agua is an experiment, so expect everything to change. Start with the [language guide](https://github.com/agua-lang/agua/blob/main/docs/language.md), the [design notes](https://github.com/agua-lang/agua/blob/main/docs/design.md) or the [roadmap](https://github.com/agua-lang/agua/blob/main/docs/roadmap.md).
