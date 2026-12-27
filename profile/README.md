@@ -23,4 +23,12 @@ fn withdraw(account: Account, amount: Int) -> Account
 - **Concurrency like Erlang's** *(designed, coming)*. Isolated processes that own their state and exchange messages, with no locks and no shared memory.
 - **One program, every platform** *(Linux and macOS today)*. Windows, WebAssembly, the web and phones are coming.
 
-Agua is an experiment, so expect everything to change.
+## Try it
+
+```sh
+mise use -g github:agua-lang/agua@0.1.0
+```
+
+There are binaries for Linux on x86-64 and ARM64, and for macOS on Apple silicon. On Linux you need nothing else, unless you use `--optimize`, which runs clang. On macOS, Agua still needs clang, which we are removing. Windows is next.
+
+Agua is an experiment, so expect everything to change. Start with the [language guide](https://github.com/agua-lang/agua/blob/main/docs/language.md), the [design notes](https://github.com/agua-lang/agua/blob/main/docs/design.md) or the [roadmap](https://github.com/agua-lang/agua/blob/main/docs/roadmap.md).
